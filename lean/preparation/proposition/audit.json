@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is excluded by the guard. One and two both meet the guard and remain within the proposition.",
+      "clause": "positive-domain",
+      "conclusion": "For each n admitted by the guard, the entire biconditional is asserted.",
+      "definitions": "The positive integers correspond to the elements of ℕ strictly above zero.",
+      "dependencies": "The binder and guard use the natural-number type and its standard strict order.",
+      "hypotheses": "The guard 0 < n applies before the primality equivalence and therefore governs both directions.",
+      "nonvacuity": "The input one already makes the guard true, so the proposition imposes a condition on actual natural numbers.",
+      "quantifiers": "The universal binder covers each positive integer by requiring 0 < n for each natural number n.",
+      "scope_and_credit": "A000040 enumerates positive primes, and the fixed archive makes the positive-natural domain explicit at lines 27–34.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one the primality predicate is false. At two it is true, and the equivalence still requires the membership condition.",
+      "clause": "primality-equivalence",
+      "conclusion": "Equality by membership of the two proposed sets requires the Lean biconditional, including both implications.",
+      "definitions": "Nat.Prime n means that n is a prime natural number, corresponding to membership in A000040.",
+      "dependencies": "The equivalence uses Lean Iff and Mathlib natural-number primality.",
+      "hypotheses": "The guard on n is shared by the implication from primality and the implication to primality.",
+      "nonvacuity": "Five is prime and one is nonprime, so primality has both truth values within the quantified domain.",
+      "quantifiers": "The equivalence is asserted pointwise for the same universally bound positive n on both sides.",
+      "scope_and_credit": "Detlefs proposed the set equality. The pinned TrureTuring theorem proves the negation of the full equivalence under the same universal binder.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first branch includes five even though the Fibonacci remainder at five is zero.",
+      "clause": "exception-five",
+      "conclusion": "The right side holds outright at five and is equivalent to the conjunction of the tests at every other positive input.",
+      "definitions": "The singleton containing five is joined by disjunction to the set of qualifying non-five inputs.",
+      "dependencies": "The translation uses natural-number equality and inequality with Lean Or and And to encode membership.",
+      "hypotheses": "Both remainder tests are conjoined with n ≠ 5 within the second disjunct.",
+      "nonvacuity": "The input five realizes the first branch, and three is a positive non-five input satisfying both tests.",
+      "quantifiers": "For each fixed positive n the same n is tested for equality with five in the first disjunct and inequality in the second.",
+      "scope_and_credit": "The fixed May 25 quotation lists five separately before the condition on other values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial values fix zero-based indexing and the recurrence gives F_2 equal to one.",
+      "clause": "fibonacci-indexing",
+      "conclusion": "The two remainder alternatives use the same unshifted Fibonacci term F_n, represented by Nat.fib n.",
+      "definitions": "The initial values zero and one and the two-step sum recurrence specify Mathlib Nat.fib.",
+      "dependencies": "The Mathlib import provides Nat.fib with the stated initial values and recurrence.",
+      "hypotheses": "The positive-input guard applies to n in the conjecture. The recurrence for the sequence begins at j equal to zero.",
+      "nonvacuity": "This recurrence specifies a Fibonacci value at every natural index, including every input admitted by the conjecture.",
+      "quantifiers": "The recurrence holds for every nonnegative index j, while the test reads the term at the quantified input n.",
+      "scope_and_credit": "The OEIS quotation uses Fibonacci(n), and frozen README line 15 supplies the indexing that the fixed Lean file uses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to one, the remainder equals n minus one, which is zero. The power test separately fails there.",
+      "clause": "fibonacci-remainders",
+      "conclusion": "One of the displayed Fibonacci remainder equalities suffices for the Fibonacci conjunct.",
+      "definitions": "The alternatives are equalities of the least nonnegative remainder with the numbers one and n minus one.",
+      "dependencies": "Nat.fib provides the dividend and Nat.mod provides the remainder with the positive divisor n.",
+      "hypotheses": "Membership via this test requires n positive, n different from five, and the base-two test as well.",
+      "nonvacuity": "At n equal to three the standard Fibonacci value is two and satisfies the n minus one alternative.",
+      "quantifiers": "Both alternatives use the same universally bound n as the Fibonacci index and the modulus.",
+      "scope_and_credit": "The fixed May 25 quotation explicitly gives one and n minus one as its two Fibonacci remainder alternatives.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulo one the only remainder is zero, so a literal equality of the remainder with one fails.",
+      "clause": "remainder-convention",
+      "conclusion": "The target expresses the displayed tests by equality of the actual least nonnegative remainder with the specified value.",
+      "definitions": "Nat.mod with a positive divisor is the remainder in the range from zero up to n minus one.",
+      "dependencies": "Lean natural-number remainder and subtraction have the displayed arithmetic meanings on this guarded domain.",
+      "hypotheses": "The guard n > 0 makes the divisor positive in the Fibonacci and power residue tests.",
+      "nonvacuity": "Positive divisors have well-defined natural remainders, and the allowed input three admits a literal remainder of one.",
+      "quantifiers": "Each use of the remainder operation has the same positive divisor n as the universally bound input.",
+      "scope_and_credit": "The May 25 entry writes both tests as mod n equalities. Frozen README line 15 makes that remainder convention explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent is zero at n equal to one, and at n equal to two the power has remainder zero.",
+      "clause": "base-two-fermat",
+      "conclusion": "The second membership branch requires the exact base-two remainder equality as well as the Fibonacci test.",
+      "definitions": "The power has base two and exponent n minus one, and the least nonnegative remainder modulo n must be one.",
+      "dependencies": "The natural power, subtraction and remainder operations occur in Target.lean under the positive guard.",
+      "hypotheses": "The power condition is a conjunct of the non-five branch, alongside the disjunction of Fibonacci remainder equalities.",
+      "nonvacuity": "For the allowed non-five input three, two squared has remainder one and the Fibonacci conjunct also holds.",
+      "quantifiers": "For each positive input in the non-five branch the power and modulus are evaluated at that same n.",
+      "scope_and_credit": "This is Detlefs’s May 25 power test. The May 28 archive entry gives exponent 3n, modulus 3n and remainder eight.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8617455356206da79514159803fcb7e8027ce50d7c2a4fe8bee50bcbcf83fc6a",
+  "repository": "lean4human/L4H-20261210-165555-F7E2-DetlefsFibonacciFermatPrimeCharacterization",
+  "reviewer_operation": "site-review-XOr7rCR_-Vltp3Fch2kF6guE_qA0aW7sYwlOSbZrYCA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The May 25, 2014 OEIS A000040 FORMULA contribution identifies the prime sequence with the displayed set. The fixed archive at lines 15–21 preserves the sequence name and complete entry, and the fixed Lean file reproduces the entry verbatim at line 17. README.md states its positive domain, both directions of the set equality, the separate value five, Fibonacci indexing, and both remainder tests. The seven clauses below match every part of this reading to Target.lean lines 5–9. The later May 28 text has a different power, modulus, and remainder. The fixed archive preserves that text separately at lines 23–25. The supplied A000040 HTML snapshot omits the May 2014 contributions, so the exact May 25 wording is checked against the fixed archival quotation.",
+  "source_digest": "e7f6c9c9b2ec7164388f0c5f733442568c9d0100323a8c56b88365f3a513e411",
+  "target_id": "proposition"
+}

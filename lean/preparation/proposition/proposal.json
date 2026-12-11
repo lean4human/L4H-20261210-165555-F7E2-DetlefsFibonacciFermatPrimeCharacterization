@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every positive integer $n$?",
+      "id": "positive-domain",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Prime}(n)\\iff",
+      "id": "primality-equivalence",
+      "lean_fragment": "Nat.Prime n ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n=5\\ \\lor\\ \\bigl(n\\ne 5\\ \\land",
+      "id": "exception-five",
+      "lean_fragment": "n = 5 ∨\n        (n ≠ 5 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Fibonacci sequence is indexed by $F_0=0$ and $F_1=1$, with $F_{j+2}=F_{j+1}+F_j$ for every nonnegative integer $j$.",
+      "id": "fibonacci-indexing",
+      "lean_fragment": "Nat.fib n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F_n\\bmod n=1\\ \\lor\\ F_n\\bmod n=n-1",
+      "id": "fibonacci-remainders",
+      "lean_fragment": "Nat.fib n % n = 1 ∨ Nat.fib n % n = n - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The formula uses least nonnegative remainders modulo $n$.",
+      "id": "remainder-convention",
+      "lean_fragment": "Nat.fib n % n = 1 ∨ Nat.fib n % n = n - 1) ∧\n          2 ^ (n - 1) % n = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2^{n-1}\\bmod n=1",
+      "id": "base-two-fermat",
+      "lean_fragment": "2 ^ (n - 1) % n = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7d1b60b4632da299958c9f3b59e5974cd7af3486",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the full biconditional for every positive natural number. The registered TrureTuring declaration supplies a formal disproof at the composite 219781, which satisfies the proposed membership tests.",
+      "credit": "Gary Detlefs proposed the conjecture in OEIS A000040 on May 25, 2014. TrureTuring supplies the formal disproof at commit 5c944556f920f3b2806b458e82866ad0544e7b5b. Its archive credits OEIS A094401, A093372, and A212424 for earlier Fibonacci-type pseudoprime listings of 219781.",
+      "motivation": "Detlefs proposed recognizing primes by combining a Fibonacci remainder test with a base-two Fermat test and including five separately.",
+      "statement": "Let $F_n$ be the $n$th Fibonacci number. Is the following equivalence true for every positive integer $n$?\n\n$$\\operatorname{Prime}(n)\\iff \\Bigl(n=5\\ \\lor\\ \\bigl(n\\ne 5\\ \\land\\ (F_n\\bmod n=1\\ \\lor\\ F_n\\bmod n=n-1)\\ \\land\\ 2^{n-1}\\bmod n=1\\bigr)\\Bigr)$$",
+      "title": "Detlefs’s Fibonacci–Fermat prime characterization conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 目标对每个正自然数陈述完整的双向刻画。TrureTuring 的固定声明使用通过两项检验的合数 219781，给出整条命题的形式化否证。",
+      "credit": "Gary Detlefs 于 2014 年 5 月 25 日在 OEIS A000040 提出猜想。TrureTuring 在提交 5c944556f920f3b2806b458e82866ad0544e7b5b 中给出形式化否证，其档案将 219781 作为斐波那契型伪素数的既有收录归于 OEIS A094401、A093372 和 A212424。",
+      "motivation": "Detlefs 将 5 单独列入，询问斐波那契余数检验和底数为 2 的费马检验能否共同刻画素数。",
+      "statement": "记 $F_n$ 为第 $n$ 个斐波那契数。对每个正整数 $n$，下列等价关系都成立吗？\n\n$$\\operatorname{Prime}(n)\\iff \\Bigl(n=5\\ \\lor\\ \\bigl(n\\ne 5\\ \\land\\ (F_n\\bmod n=1\\ \\lor\\ F_n\\bmod n=n-1)\\ \\land\\ 2^{n-1}\\bmod n=1\\bigr)\\Bigr)$$",
+      "title": "Detlefs 的斐波那契–费马素数刻画猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-165555-F7E2-DetlefsFibonacciFermatPrimeCharacterization",
+  "review_scope": {
+    "boundary_cases": "The guard excludes zero, the input one remains in scope, and the prime two remains in scope even though its base-two power test fails. At five the separate membership disjunct holds directly.",
+    "correspondence": {
+      "conclusion": "The equality of sequences, read by membership, requires Nat.Prime n if and only if n equals five or satisfies the full non-five branch. The target records the conjecture, and the pinned result negates this entire proposition.",
+      "correspondence": "README.md lines 5–7 and 15 fix the domain, equivalence, number five, the Fibonacci indexing and the two tests. Target.lean lines 5–9 encode them in the same order. Expanding the pinned claim, inDetlefsSet, fibTest and fermatTest gives this target.",
+      "definitions": "Fibonacci numbers follow the zero-based initial values and recurrence in README.md line 15, as implemented by Nat.fib. Nat.Prime is natural-number primality and Nat.mod gives the least nonnegative remainder for a positive divisor.",
+      "hypotheses": "The variable n ranges over the positive integers, represented by n : ℕ with 0 < n. The condition n ≠ 5 is local to the second disjunct. Both remainder tests are inside that disjunct.",
+      "reviewer": "site-review-XOr7rCR_-Vltp3Fch2kF6guE_qA0aW7sYwlOSbZrYCA",
+      "scope": "Gary Detlefs is the proposer of the May 25 formula. The May 28 formula replaces the power test by a modulus of 3n and is an independent conjecture. The fixed result and this audit concern the May 25 formula.",
+      "source_statement": "OEIS A000040 names the sequence The prime numbers. The May 25, 2014 FORMULA entry by Gary Detlefs equates it with the set containing five and the non-five inputs satisfying both residue tests. The fixed TrureTuring archive at lines 15–21 preserves the quoted text."
+    },
+    "dependencies": "Target.lean imports Mathlib for natural-number primality, Fibonacci numbers and arithmetic. The upstream finite certificate is used in Solution.lean to prove the negation of the target.",
+    "domains": "The positive integers are identified with positive elements of ℕ. The recurrence index j ranges over all natural numbers. For every allowed input n, natural subtraction by one has its ordinary nonnegative value and the divisor n is positive.",
+    "nonvacuity": "The positive-input guard is satisfiable, and the two membership branches describe actual inputs. Five takes the separate branch. The input three takes the second branch with Fibonacci remainder two and power remainder one.",
+    "preparer": "site-publication-7d1b60b4632da299958c9f3b59e5974cd7af3486",
+    "reviewer": "site-review-XOr7rCR_-Vltp3Fch2kF6guE_qA0aW7sYwlOSbZrYCA",
+    "source_sha256": "e7f6c9c9b2ec7164388f0c5f733442568c9d0100323a8c56b88365f3a513e411",
+    "target_digest": "86a18f9f5368475f35f7beb61ed466c876626a7709e0cf9a056b429da99e3735"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gary Detlefs"
+    ],
+    "locator": "OEIS A000040, FORMULA (%F), Gary Detlefs, May 25, 2014, the conjecture with $2^{n-1}\\bmod n=1$. The archived quotation is reproduced in the fixed Lean file at lines 17–34.",
+    "path": "README.md",
+    "prior_credit": "Gary Detlefs proposed the characterization in OEIS A000040. Trureturing’s fixed theorem refutes the full May 25 biconditional using the composite $219781=271\\cdot 811$, which passes both residue tests. The Trureturing archive credits OEIS A094401, A093372, and A212424 for prior listings of this value as a Fibonacci-type pseudoprime.",
+    "revision": "7d1b60b4632da299958c9f3b59e5974cd7af3486",
+    "sha256": "e7f6c9c9b2ec7164388f0c5f733442568c9d0100323a8c56b88365f3a513e411"
+  },
+  "source_digest": "e7f6c9c9b2ec7164388f0c5f733442568c9d0100323a8c56b88365f3a513e411",
+  "sources": {
+    "README.md": {
+      "sha256": "e7f6c9c9b2ec7164388f0c5f733442568c9d0100323a8c56b88365f3a513e411"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Detlefs's May 25, 2014 conjecture in OEIS A000040. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    (Nat.Prime n ↔\n      (n = 5 ∨\n        (n ≠ 5 ∧ (Nat.fib n % n = 1 ∨ Nat.fib n % n = n - 1) ∧\n          2 ^ (n - 1) % n = 1)))\n",
+    "state": "preparing",
+    "target_digest": "86a18f9f5368475f35f7beb61ed466c876626a7709e0cf9a056b429da99e3735"
+  },
+  "target_id": "proposition"
+}

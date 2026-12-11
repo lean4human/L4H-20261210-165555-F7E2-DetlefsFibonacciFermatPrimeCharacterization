@@ -24,6 +24,30 @@
           "value": "这条猜想询问将 5 单独列出后，斐波那契余数检验和底数为 2 的费马检验能否共同刻画素数。"
         }
       },
+      "review": {
+        "boundary_cases": "The guard excludes zero, the input one remains in scope, and the prime two remains in scope even though its base-two power test fails. At five the separate membership disjunct holds directly.",
+        "correspondence": {
+          "conclusion": "The equality of sequences, read by membership, requires Nat.Prime n if and only if n equals five or satisfies the full non-five branch. The target records the conjecture, and the pinned result negates this entire proposition.",
+          "correspondence": "README.md lines 5–7 and 15 fix the domain, equivalence, number five, the Fibonacci indexing and the two tests. Target.lean lines 5–9 encode them in the same order. Expanding the pinned claim, inDetlefsSet, fibTest and fermatTest gives this target.",
+          "definitions": "Fibonacci numbers follow the zero-based initial values and recurrence in README.md line 15, as implemented by Nat.fib. Nat.Prime is natural-number primality and Nat.mod gives the least nonnegative remainder for a positive divisor.",
+          "hypotheses": "The variable n ranges over the positive integers, represented by n : ℕ with 0 < n. The condition n ≠ 5 is local to the second disjunct. Both remainder tests are inside that disjunct.",
+          "reviewer": "site-review-XOr7rCR_-Vltp3Fch2kF6guE_qA0aW7sYwlOSbZrYCA",
+          "scope": "Gary Detlefs is the proposer of the May 25 formula. The May 28 formula replaces the power test by a modulus of 3n and is an independent conjecture. The fixed result and this audit concern the May 25 formula.",
+          "source_statement": "OEIS A000040 names the sequence The prime numbers. The May 25, 2014 FORMULA entry by Gary Detlefs equates it with the set containing five and the non-five inputs satisfying both residue tests. The fixed TrureTuring archive at lines 15–21 preserves the quoted text."
+        },
+        "dependencies": "Target.lean imports Mathlib for natural-number primality, Fibonacci numbers and arithmetic. The upstream finite certificate is used in Solution.lean to prove the negation of the target.",
+        "domains": "The positive integers are identified with positive elements of ℕ. The recurrence index j ranges over all natural numbers. For every allowed input n, natural subtraction by one has its ordinary nonnegative value and the divisor n is positive.",
+        "evidence": {
+          "audit_sha256": "038f9501e0ad642fbfd6999022ccc5e04414a9c8465dba21a50b0a9744db5738",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8617455356206da79514159803fcb7e8027ce50d7c2a4fe8bee50bcbcf83fc6a"
+        },
+        "nonvacuity": "The positive-input guard is satisfiable, and the two membership branches describe actual inputs. Five takes the separate branch. The input three takes the second branch with Fibonacci remainder two and power remainder one.",
+        "preparer": "site-publication-7d1b60b4632da299958c9f3b59e5974cd7af3486",
+        "reviewer": "site-review-XOr7rCR_-Vltp3Fch2kF6guE_qA0aW7sYwlOSbZrYCA",
+        "source_sha256": "e7f6c9c9b2ec7164388f0c5f733442568c9d0100323a8c56b88365f3a513e411",
+        "target_digest": "86a18f9f5368475f35f7beb61ed466c876626a7709e0cf9a056b429da99e3735"
+      },
       "source": {
         "authors": [
           "Gary Detlefs"
@@ -34,7 +58,7 @@
         "revision": "7d1b60b4632da299958c9f3b59e5974cd7af3486",
         "sha256": "e7f6c9c9b2ec7164388f0c5f733442568c9d0100323a8c56b88365f3a513e411"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "86a18f9f5368475f35f7beb61ed466c876626a7709e0cf9a056b429da99e3735"
     }
   }
